@@ -1,0 +1,145 @@
+# ==============================================================
+#  requirements.txt — gsbackend
+#  Django 4.2 + DRF + Celery + MySQL
+# ==============================================================
+
+# ── CORE DJANGO ───────────────────────────────────────────────
+Django==4.2.20
+asgiref==3.8.1
+sqlparse==0.5.3
+
+# ── API REST ──────────────────────────────────────────────────
+djangorestframework==3.16.0
+djangorestframework_simplejwt==5.5.0
+PyJWT==2.9.0
+django-cors-headers==4.7.0
+django-filter==25.1
+django-ratelimit==4.1.0
+
+# ── BASE DE DONNÉES MySQL ─────────────────────────────────────
+# ⚠️  mysqlclient remplace psycopg2 (projet MySQL, pas PostgreSQL)
+mysqlclient==2.2.7
+
+# ── AUTH / 2FA ────────────────────────────────────────────────
+django-otp==1.6.0
+django-two-factor-auth==1.17.0
+qrcode==8.0                     # ⚠️  1.3.1 n'existe pas → 8.0
+cryptography==41.0.7            # ⚠️  45.x incompatible Python 3.10 slim
+pycryptodome==3.20.0
+
+# ── WEBSOCKETS ────────────────────────────────────────────────
+channels==4.2.2
+channels_redis==4.2.1
+daphne==4.2.1
+
+# ── CELERY ────────────────────────────────────────────────────
+celery==5.3.6
+redis==5.0.3
+kombu==5.3.4
+billiard==4.2.0
+amqp==5.2.0
+vine==5.1.0
+click==8.1.7
+click-didyoumean==0.3.1
+click-plugins==1.1.1
+click-repl==0.3.0
+django-celery-beat==2.6.0
+django-celery-results==2.5.1
+
+# ── EXPORT EXCEL ─────────────────────────────────────────────
+openpyxl==3.1.2
+xlsxwriter==3.1.9
+xlrd==2.0.1                     # ⚠️  1.2.0 ne supporte pas xlsx → 2.0.1
+
+# ── EXPORT PDF (WeasyPrint) ───────────────────────────────────
+# ⚠️  65.1 nécessite des libs système non dispo en slim
+#     60.2 est la dernière version stable compatible
+weasyprint==60.2
+pydyf==0.6.0
+tinycss2==1.2.1
+tinyhtml5==1.0.0
+cssselect2==0.7.0
+pyphen==0.14.0
+fonttools==4.47.2
+Brotli==1.1.0
+zopfli==0.2.3.post1
+
+# ── IMAGES ───────────────────────────────────────────────────
+Pillow==10.3.0
+lxml==5.2.2
+
+# ── TRAITEMENT DOCUMENTS ─────────────────────────────────────
+PyMuPDF==1.24.3
+PyPDF2==3.0.1
+pdfminer.six==20231228
+pdf2image==1.17.0
+pytesseract==0.3.10
+python-pptx==0.6.23
+docx2txt==0.9
+
+# ── HTTP & RÉSEAU ─────────────────────────────────────────────
+requests==2.31.0
+httpx==0.27.0
+httpcore==1.0.5
+httptools==0.6.1
+h11==0.14.0
+urllib3==2.2.1
+certifi==2024.2.2
+charset-normalizer==3.3.2
+idna==3.7
+
+# ── SERVEUR ASGI ─────────────────────────────────────────────
+uvicorn==0.29.0
+websockets==12.0
+watchfiles==0.21.0
+
+# ── EMAIL ────────────────────────────────────────────────────
+IMAPClient==2.3.1
+
+# ── UTILITAIRES DJANGO ───────────────────────────────────────
+django-extensions==3.2.3
+django-apscheduler==0.7.0
+python-dotenv==1.0.1
+python-dateutil==2.9.0.post0
+tzdata==2024.1
+tzlocal==5.2
+
+# ── SESSIONS / AGENTS ────────────────────────────────────────
+user-agents==2.2.0
+ua-parser==0.18.0
+ua-parser-builtins==0.18.0.post1
+httpagentparser==1.9.5
+
+# ── VALIDATION ───────────────────────────────────────────────
+pydantic==2.7.1
+pydantic_core==2.18.2
+annotated-types==0.6.0
+typing_extensions==4.11.0
+PyYAML==6.0.1
+
+# ── DÉPENDANCES TRANSVERSES ───────────────────────────────────
+packaging==24.0
+setuptools==70.0.0
+pyparsing==3.1.2
+cffi==1.16.0
+pycparser==2.22
+MarkupSafe==2.1.5
+Jinja2==3.1.4
+regex==2024.4.28
+sniffio==1.3.1
+anyio==4.3.0
+distro==1.9.0
+multidict==6.0.5
+yarl==1.9.4
+frozenlist==1.4.1
+aiosignal==1.3.1
+attrs==23.2.0
+propcache==0.2.0
+sortedcontainers==2.4.0
+wrapt==1.16.0
+filelock==3.14.0
+rich==13.7.1
+Pygments==2.17.2
+prompt_toolkit==3.0.43
+wcwidth==0.2.13
+colorama==0.4.6
